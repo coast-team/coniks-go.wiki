@@ -10,3 +10,4 @@ We propose an alternative approach to auditing CONIKS's server by using [Ethereu
 
 However, we think that maintaining the whole CONIKS server inside the blockchain is very costly. It also makes the system depends too much on Ethereum (what if Ethereum collapses in the future).
 
+Instead, we think publishing **only the STR** to the blockchain is enough for the auditing purpose. Thus, the CONIKS server now become ![](http://imgur.com/qRYA0LZ)
