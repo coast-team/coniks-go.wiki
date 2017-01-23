@@ -4,10 +4,21 @@ CONIKS requires an auditing protocol to detect server's equivocation. CONIKS ser
 
 We propose an alternative approach to auditing CONIKS's server by using [Ethereum](https://www.ethereum.org/).
 
-#Architect
+#Architecture
 
 [EthIKS](http://fc16.ifca.ai/bitcoin/papers/Bon16a.pdf) proposed implementing CONIKS server as an Ethereum smart contract. If we consider Ethereum blockchain as an immutable log, there is no need for auditing protocol since the malicious server cannot equivocate transactions in the blockchain log.
 
 However, we think that maintaining the whole CONIKS server inside the blockchain is very costly. It also makes the system depends too much on Ethereum (what if Ethereum collapses in the future).
 
-Instead, we think publishing **only the STR** to the blockchain is enough for the auditing purpose. Thus, the CONIKS server now become ![](http://imgur.com/qRYA0LZ)
+Instead, we think publishing **only the STR** to the blockchain is enough for the auditing purpose. Thus, a CONIKS server architecture now becomes
+
+<img src="http://i.imgur.com/Lumh3XI.png" width="500">
+
+Where 
+
+* [Geth](https://github.com/ethereum/go-ethereum) is the official Ethereum wallet written in GO
+* STR is the CONIKS server's Signed Tree Root
+* Smart Contract is the code that stores all server's STRs while allows CONIKS clients to efficiently lookup only the STRs they are interested in.
+
+
+
