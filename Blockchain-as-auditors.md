@@ -34,5 +34,8 @@ We want to make sure the blockchain scheme offers no less security than the orig
 CONIKS server publishes its STR by executing the smart contract function, creating a transaction and sending to the Ethereum P2P network (via Geth). The transaction is confirmed by miners running POW algorithm on a given block Difficulty where:
 
 * [Block Difficulty](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2.mediawiki) is calculated purely on timestamp and Difficulty of parent's block. 
-* Miners run Proof-of-work function 
-
+* Miners run Proof-of-work [function](https://github.com/ethereum/wiki/wiki/Ethash) to confirm the transaction. In short, the function works as follow:
+    1 There is a **seed** for each block. The first is the hash of a series of 32 bytes of zero. Each block seed is the hash of the previous block seed. 
+    2 Each client computes a small pseudo-random **cache** from the  (~ 16MB)
+    3 Miner generates a large (around 1GB) **dataset** from the cache. Each slice (64 bytes) of the dataset  is generated from pseudo-randomly selected cache nodes.
+    4 Miner  
