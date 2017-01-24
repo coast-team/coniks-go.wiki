@@ -35,7 +35,12 @@ CONIKS server publishes its STR by executing the smart contract function, creati
 
 * [Block Difficulty](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2.mediawiki) is calculated purely on timestamp and Difficulty of parent's block. 
 * Miners run Proof-of-work [function](https://github.com/ethereum/wiki/wiki/Ethash) to confirm the transaction. In short, the function works as follow:
-    1 There is a **seed** for each block. The first is the hash of a series of 32 bytes of zero. Each block seed is the hash of the previous block seed. 
-    2 Each client computes a small pseudo-random **cache** from the  (~ 16MB)
-    3 Miner generates a large (around 1GB) **dataset** from the cache. Each slice (64 bytes) of the dataset  is generated from pseudo-randomly selected cache nodes.
-    4 Miner  
+    1. There is a **seed** for each block. The first is the hash of a series of 32 bytes of zero. Each block seed is the hash of the previous block seed. 
+    2. Each client computes a small pseudo-random **cache** from the (~ 16MB)
+    3. Miner generates a large (around 1GB) **dataset** from the cache. Each slice (64 bytes) of the dataset  is generated from pseudo-randomly selected cache nodes.
+    4. Miner calculates a block header hash which contains all metadata of a block (difficulty, transactions, etc.). The miner then chooses a random 8 bytes nonce and mixes together with the block header hash and a random slices of the dataset. The process repeats with different nonces until the output is smaller than a target which is inversely proportional to the block difficulty. The first miner who finds the nonce will includes it into the block and broadcast to the whole Ethereum network.
+    5. Other miners validate the broadcast block by calculating the POW output against the difficulty in the header. If the block is valid, these miners move on to the next block.
+
+Ethereum client will switch to whichever chain which has the same genesis block with it and has the highest total difficulty (accumulated from the genesis to the newest block). The motive is that the higher total difficulty the chain has (longer), the more computational power (to find the nonce) the whole network has to spent and therefore it is less likely the block can be revoked.
+
+Ethereum light client does not download the whole blockchain and transactions. 
