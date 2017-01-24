@@ -12,7 +12,7 @@ However, we think that maintaining the whole CONIKS server inside the blockchain
 
 Instead, we think publishing **only the STR** to the blockchain is enough for the auditing purpose. Thus, a CONIKS server architecture now becomes
 
-<img src="http://i.imgur.com/Lumh3XI.png" width="500">
+<img src="http://i.imgur.com/Lumh3XI.png" width="400">
 
 Where 
 
@@ -20,5 +20,10 @@ Where
 * STR is the CONIKS server's Signed Tree Root
 * Smart Contract is the code that stores all server's STRs while allows CONIKS clients to efficiently lookup only the STRs they are interested in.
 
+Thus, the client architecture is as follow:
 
+<img src="http://i.imgur.com/SRoj3Ck.png" width="400">
 
+* Where Geth Light is Geth running in light client mode, which only download Ethereum block headers instead of the whole blockchain.
+* Geth Light asks Ethereum P2P network for transactions related to interested STRs.
+* CONIKS client monitors users' keys by querying CONIKS server then cross checking with Geth Light.
