@@ -27,3 +27,12 @@ Thus, the client architecture is as follow:
 * Where Geth Light is Geth running in light client mode, which only download Ethereum block headers instead of the whole blockchain.
 * Geth Light asks Ethereum P2P network for transactions related to interested STRs.
 * CONIKS client monitors users' keys by querying CONIKS server then cross checking with Geth Light.
+
+#Security
+We want to make sure the blockchain scheme offers no less security than the original proposal where CONIKS client queries STRs from multiple auditors. 
+
+CONIKS server publishes its STR by executing the smart contract function, creating a transaction and sending to the Ethereum P2P network (via Geth). The transaction is confirmed by miners running POW algorithm on a given block Difficulty where:
+
+* [Block Difficulty](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2.mediawiki) is calculated purely on timestamp and Difficulty of parent's block. 
+* Miners run Proof-of-work function 
+
