@@ -25,7 +25,7 @@ Thus, the client architecture is as follow:
 <img src="http://i.imgur.com/SRoj3Ck.png" width="400">
 
 * Where Geth Light is Geth running in light client mode, which only download Ethereum block headers instead of the whole blockchain.
-* Geth Light asks Ethereum P2P network for transactions related to interested STRs.
+* Unlike full client, Geth Light client does not download the whole blockchain asks Ethereum P2P network for transactions related to interested STRs. The light client downloads only block headers (~ per block)
 * CONIKS client monitors users' keys by querying CONIKS server then cross checking with Geth Light.
 
 #Security
@@ -40,6 +40,7 @@ CONIKS server publishes its STR by executing the smart contract function, creati
     3. Miner generates a large (around 1GB) **dataset** from the cache. Each slice (64 bytes) of the dataset  is generated from pseudo-randomly selected cache nodes.
     4. Miner calculates a block header hash which contains all metadata of a block (difficulty, transactions, etc.). The miner then chooses a random 8 bytes nonce and mixes together with the block header hash and a random slices of the dataset. The process repeats with different nonces until the output is smaller than a target which is inversely proportional to the block difficulty. The first miner who finds the nonce will includes it into the block and broadcast to the whole Ethereum network.
     5. Other miners validate the broadcast block by calculating the POW output against the difficulty in the header. If the block is valid, these miners move on to the next block.
+    6. Light client does not generate the dataset, instead, the light client takes the nonce from the header, calculates the corresponding dataset slice from the cache and validates the output with the difficulty target.
 
 Ethereum client will switch to whichever chain which has the same genesis block with it and has the highest total difficulty (accumulated from the genesis to the newest block). The motive is that the higher total difficulty the chain has (longer), the more computational power (to find the nonce) the whole network has to spent and therefore it is less likely the block can be revoked.
 
