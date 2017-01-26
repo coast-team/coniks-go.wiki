@@ -43,6 +43,8 @@ The light client connects to other full nodes in Ethereum network to download th
 * Client connects to some malicious nodes: Malicious nodes have to provide a longer block-chain to the client since the difficulty value is also included in the header. Unless malicious nodes control more than 50 percent of the total computational power of the network, it is unfeasible to keep fooling the client.
 * Client only connect to malicious nodes: Since the difficulty value is included in the header, malicious nodes have to keep providing the light client a chain with valid nonce for each block. Therefore, those malicious nodes have to spend significant amount of computational power to keep fooling the client. If not, the client will observe a plummet in difficulty value or a surge in block interval time. Both of these symptoms can be reported to users. 
 
+So the only way for an attacker to attack the auditing process is to spend significant amount of computational power to produce a valid header chain to the light client.
+
 Since the light client only download the transaction header as default, CONIKS client can trigger the light client to download specific transaction related to smart contract by scanning the log bloom filter in the transaction header then sending the result to a full node to get the block body.
 
 
