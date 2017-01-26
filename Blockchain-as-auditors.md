@@ -46,3 +46,8 @@ The light client connects to other full nodes in Ethereum network to download th
 So the only way for an attacker to attack the auditing process is to spend significant amount of computational power to produce a valid header chain to the light client.
 
 Since the light client only download the transaction header as default, CONIKS client can trigger the light client to download specific transaction related to smart contract by scanning the log bloom filter in the transaction header then sending the result to a full node to get the block body.
+
+# Key management
+
+* Server side will need to maintain an extra key pair for the full Ethereum wallet in order to sign the publish STR transaction. 
+* Client side will not need to care about the key pair since there is no transaction from the client
