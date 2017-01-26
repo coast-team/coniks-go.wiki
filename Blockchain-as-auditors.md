@@ -36,8 +36,8 @@ CONIKS server publishes its STR by executing the smart contract function, creati
 * [Block Difficulty](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2.mediawiki) is calculated purely on timestamp and Difficulty of parent's block. 
 * Miners run Proof-of-work [function](https://github.com/ethereum/wiki/wiki/Ethash) to confirm the transaction. In short, miners brute force a nonce so that the output of a mix function among the nonce, the transaction root and some pseudo-random data is smaller than a target difficulty value. 
 
-   
+Ethereum client will switch to whichever chain which has the same genesis block with it and has the highest total difficulty (accumulated from the genesis to the newest block).
 
-Ethereum client will switch to whichever chain which has the same genesis block with it and has the highest total difficulty (accumulated from the genesis to the newest block). The motive is that the higher total difficulty the chain has (longer), the more computational power (to find the nonce) the whole network has to spent and therefore it is less likely the block can be revoked.
+Since the light client only download the transaction header as default, CONIKS client can trigger the light client to download specific transaction related to smart contract by scanning the log bloom filter in the transaction header then sending the result to a full node to get the block body.
 
-Ethereum light client does not download the whole blockchain and transactions. 
+
